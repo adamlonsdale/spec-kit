@@ -407,3 +407,10 @@ When adding new agents:
 ---
 
 *This documentation should be updated whenever new agents are added to maintain accuracy and completeness.*
+
+## Active Technologies
+- Python 3.11+ + Typer (CLI), Rich (console output), HTTPX (existing), MCP server library to be added (e.g., `mcp`/equivalent) (001-mcp-spec-server)
+- Local filesystem (specs, templates, generated outputs in scoped roots) (001-mcp-spec-server)
+
+## Recent Changes
+- 001-mcp-spec-server: Added Python 3.11+ + Typer (CLI), Rich (console output), HTTPX (existing), MCP server library to be added (e.g., `mcp`/equivalent)

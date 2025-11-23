@@ -429,6 +429,9 @@ app = typer.Typer(
     cls=BannerGroup,
 )
 
+from specify_cli.cli import mcp
+app.add_typer(mcp.app, name="mcp")
+
 def show_banner():
     """Display the ASCII art banner."""
     banner_lines = BANNER.strip().split('\n')

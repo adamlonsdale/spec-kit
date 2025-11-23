@@ -1,50 +1,70 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+- Version: N/A -> 1.0.0
+- Modified principles: Established initial set (Library-First Modularization; CLI-First Text I/O & Observability; Test-Driven & Contract-Led Development; Simplicity & Anti-Abstraction Guardrails; Integration-First Reliability)
+- Added sections: Specification-Driven Workflow Constraints; Development Workflow & Quality Gates
+- Removed sections: None
+- Templates requiring updates: ✅ templates/plan-template.md; ✅ templates/tasks-template.md; ✅ templates/commands/tasks.md
+- TODOs: None
+-->
+
+# Spec Kit Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Library-First Modularization
+Every feature MUST begin as a standalone library with a clear boundary, owner, and semantic versioning.
+Application layers only orchestrate and wire libraries together; business logic lives inside libraries.
+Cross-library dependencies MUST be minimal, acyclic, and explicitly justified in the plan.
+Rationale: Forces modularity, reusability, and parallelizable development.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. CLI-First Text I/O & Observability
+Every library MUST expose a CLI entrypoint that accepts text via stdin/args/files and emits text to
+stdout/stderr with a JSON option for structured exchange. Default logging MUST be structured and
+routed to stdout/stderr with error paths clearly separated. CLI contracts and flags MUST be recorded
+in the implementation plan and quickstart to keep tools testable and inspectable.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Test-Driven & Contract-Led Development (NON-NEGOTIABLE)
+No implementation code is written before tests exist, are user-approved, and fail. Contract tests for
+all external and inter-library interfaces MUST precede implementation, followed by integration and
+targeted unit tests. Quickstart scenarios MUST be executable to prove behavior end-to-end. Tests are
+part of the deliverable, not optional; failing tests gate merges until satisfied.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Simplicity & Anti-Abstraction Guardrails
+Initial implementations MUST run with ≤3 projects. Any additional project/package, abstraction, or
+wrapper requires documented justification in the plan’s Complexity Tracking. Prefer direct framework
+features over custom wrappers; avoid speculative extensibility and unused indirection. Choose the
+simplest design that satisfies the requirements today.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Integration-First Reliability
+Integration and contract tests take precedence over isolated unit mocks. Prefer real dependencies and
+services in tests (databases, queues, external APIs) unless a mock is explicitly justified. Define
+contract tests for every interface before implementation and keep them executable in CI. Quickstart
+flows MUST validate live paths, observability hooks, and error handling.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Specification-Driven Workflow Constraints
+Specifications, plans, and tasks are the single source of truth. No implementation may start without
+an approved feature spec, implementation plan, and task list that reflect the active principles.
+Every ambiguity is marked as `NEEDS CLARIFICATION` and resolved through research before design is
+finalized. Plans MUST declare library boundaries, CLI commands, test strategy (contract/integration
+first), dependencies, and complexity justifications. Regeneration of code MUST follow regeneration of
+specs/plans/tasks to preserve alignment.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Development Workflow & Quality Gates
+Phase -1: Constitution Check — fail fast on principle violations (library-first, CLI-first, TDD,
+simplicity caps, integration-first). Phase 0: Research resolves all `NEEDS CLARIFICATION`. Phase 1:
+Design produces data models, contracts, and quickstart scenarios anchored to the principles. Phase 2:
+Tasks enumerate TDD-first work per user story with explicit file paths. Implementation phases MUST
+run tests before code changes, prioritize integration/contract coverage, and keep quickstart runnable
+after every increment. Each PR includes a constitution compliance note and updates artifacts when
+principles affect scope.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+The constitution supersedes all other practices; non-compliance is a merge blocker. Amendments require
+maintainer approval with documented rationale, migration plan, and updates to dependent templates and
+guides. Versioning follows semantic rules: MAJOR for breaking/removing principles, MINOR for new or
+materially expanded principles/sections, PATCH for clarifications. Every amendment updates
+`memory/constitution.md`, templates, and release notes, and records the amended date. Compliance
+reviews occur at plan creation, before tasks generation, and in every PR review.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
-
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-11-17 | **Last Amended**: 2025-11-17

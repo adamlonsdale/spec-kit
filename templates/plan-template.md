@@ -3,7 +3,7 @@
 **Branch**: `[###-feature-name]` | **Date**: [DATE] | **Spec**: [link]
 **Input**: Feature specification from `/specs/[###-feature-name]/spec.md`
 
-**Note**: This template is filled in by the `/speckit.plan` command. See `.specify/templates/commands/plan.md` for the execution workflow.
+**Note**: This template is filled in by the `/speckit.plan` command. See `templates/commands/plan.md` for the execution workflow.
 
 ## Summary
 
@@ -31,7 +31,16 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- [ ] Library-First: Each feature is scoped as one or more standalone libraries with clear boundaries,
+      owners, and minimal, acyclic dependencies.
+- [ ] CLI-First: Every library has a declared CLI entrypoint with text stdin/args → stdout/stderr, plus
+      a JSON output mode and logging/observability defaults captured in this plan.
+- [ ] Test-Driven & Contract-Led: Contract tests for every interface and integration tests are defined
+      to run (and fail first) before any implementation; quickstart scenarios are executable.
+- [ ] Simplicity & Anti-Abstraction: ≤3 projects for initial delivery; any additional project or wrapper
+      is justified in Complexity Tracking with rationale.
+- [ ] Integration-First: Real service dependencies are planned for testing; mocks/stubs are used only
+      with explicit justification and contract coverage remains intact.
 
 ## Project Structure
 
